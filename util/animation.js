@@ -1,5 +1,4 @@
 import { stampPuffs } from './puffs.js';
-import { rollReveal } from './roller.js?v=6';
 // Unified entrance system: three rough "American" moves — slam, rise, brush.
 // Elements start paused on their first keyframe; once the loader is gone AND
 // the element is on screen, `is-in` lets the CSS animation run.
@@ -8,9 +7,6 @@ const targets = document.querySelectorAll(
 );
 // franchise popup + bottom bar enter only after the page elements have come in
 const late = document.querySelectorAll('[data-late]');
-// feature photos get printed by a paint roller
-const rolls = [...document.querySelectorAll('.ys-feature-bg')];
-rolls.forEach((el) => el.classList.add('ys-roll'));
 function showLate() {
   document.documentElement.classList.add('ys-popup');
   late.forEach((el) => el.classList.add('is-in'));
@@ -21,11 +17,10 @@ function start() {
   setTimeout(showLate, reduce ? 0 : 1900);
   if (reduce) {
     targets.forEach((el) => el.classList.add('is-in'));
-    rolls.forEach((el) => el.classList.add('is-in'));
     return;
   }
   // Rect-based check (IntersectionObserver ignores elements hidden by their own clip-path).
-  let pending = [...targets, ...rolls];
+  let pending = [...targets];
   const check = (again = true) => {
     const vh = window.innerHeight;
     const before = pending.length;
@@ -42,26 +37,8 @@ function start() {
         );
         return false;
       }
-      // a feature's top and bottom divider lines are revealed together, when the feature itself comes into view
-      if (el.classList.contains('ys-divider')) {
-        const nb = [el.previousElementSibling, el.nextElementSibling].filter((n) => n && n.classList.contains('ys-feature'));
-        if (nb.length) {
-          if (Math.min(...nb.map((n) => n.getBoundingClientRect().top)) < vh * 0.8) {
-            el.classList.add('is-in');
-            return false;
-          }
-          return true;
-        }
-      }
       const r = el.getBoundingClientRect();
       const fixed = getComputedStyle(el).position === 'fixed';
-      if (el.classList.contains('ys-roll')) {
-        if (r.top < vh * 0.58) {
-          rollReveal(el);
-          return false;
-        }
-        return true;
-      }
       if (fixed || r.top < vh * 0.8) {
         el.classList.add('is-in');
         if (el.classList.contains('ys-stamp')) {

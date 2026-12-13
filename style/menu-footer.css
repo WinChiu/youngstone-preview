@@ -1,0 +1,294 @@
+/* Extend the original 1440 / 390 layout and reuse its title, brush and booking styles. */
+.ys-menu {
+  padding-block: calc(88 * var(--u)) calc(112 * var(--u));
+}
+.ys-dining {
+  width: min(91%, 92rem);
+  margin: calc(10 * var(--u)) auto 0;
+}
+.ys-dining, .ys-dining *, .ys-original summary {
+  font-family: 'ZevHeiTC', sans-serif;
+}
+.ys-dining > p {
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(16px, 1.35rem, 26px);
+  text-wrap: balance;
+}
+.ys-menu-groups {
+  margin-top: 3.25rem;
+}
+.ys-menu-groups section + section {
+  margin-top: 2.5rem;
+}
+.ys-menu-groups h3 {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  color: #fff;
+  font: 400 clamp(30px, 2.8vw, 52px)/1.2 'Mantou Sans', sans-serif;
+}
+.ys-menu-groups h3 span, .ys-menu-groups h3 b { font: inherit; }
+.ys-menu-groups h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+.ys-results {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 56px);
+  line-height: 1.6;
+}
+.ys-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: first baseline;
+  padding: 2rem .5rem;
+  gap: .4rem .75rem;
+}
+.ys-dish-note, .ys-steak-guide { grid-column: 1 / -1; }
+.ys-steak-guide { display: flex; flex-wrap: wrap; gap: .2em 1.2em; }
+.ys-steak-guide span { font: inherit; white-space: nowrap; }
+.ys-half-star { position: relative; }
+.ys-half-star::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  clip-path: inset(0 50% 0 0);
+}
+.ys-menu-notes {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: clamp(16px, 3vw, 56px);
+  overflow-wrap: anywhere;
+}
+.ys-menu-notes p {
+  font-size: clamp(14px, 1rem, 19px);
+  font-weight: 400;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.ys-menu-notes span {
+  display: block;
+  margin-top: .25em;
+  font: inherit;
+  color: #bbb;
+}
+.ys-dish:nth-child(n+3) { border-top: 1px solid #ffffff36; }
+.ys-dish h4, .ys-reserve span, .ys-nav-cta { font-stretch: 100%; }
+.ys-dish h4 {
+  color: #fff;
+  font-size: clamp(19px, 1.8vw, 32px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.ys-dish small {
+  font-size: clamp(14px, 1.12vw, 20px);
+  font-weight: 400;
+  color: #d3d3d3;
+}
+.ys-dish h4 small {
+  display: block;
+  margin-top: .32rem;
+  line-height: 1.5;
+}
+.ys-menu-price {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 1.5vw, 28px);
+}
+.ys-menu-price span {
+  font-size: clamp(17px, 1.36vw, 25px);
+  font-weight: 500;
+  color: #f4c256;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ys-original summary {
+  cursor: pointer;
+  font-size: 1.12rem;
+  width: fit-content;
+  margin: .35rem auto 0;
+  padding: .5rem;
+  color: #f4c256;
+  font-weight: 500;
+}
+.ys-original summary:hover { color: #fff; }
+.ys-original .ys-menu-grid { margin-block: 1.5rem 2.5rem; }
+main.ys { padding-bottom: 0; }
+.ys-ending {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.ys-meet { display: grid; }
+.ys-invite {
+  background: linear-gradient(#0006, #0009), url('../asset/ys/feast.webp') center 61% / cover;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3.25vw;
+}
+.ys-invite .ys-title {
+  flex-direction: row;
+  gap: 0;
+  font-size: 8.88vw;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ys-invite .ys-reserve {
+  width: 19.5vw;
+  height: 4.17vw;
+  margin: 0;
+  padding: 0;
+}
+.ys-invite .ys-reserve span { font-size: 1.67vw; }
+@media (max-width: 1199px) {
+  .ys-menu-price { flex-direction: column; align-items: flex-end; gap: 0; }
+}
+@media (max-width: 900px) {
+  .ys-results { grid-template-columns: minmax(0, 1fr); }
+  .ys-dish:nth-child(2) { border-top: 1px solid #ffffff36; }
+}
+@media (max-width: 768px) {
+  .ys-nav-links { gap: calc(12 * var(--u)); }
+  .ys-menu { padding-block: calc(90 * var(--u)) calc(76 * var(--u)); }
+  .ys-dining { width: 100%; margin-top: .85rem; }
+  .ys-dining > p {
+    width: 100%;
+    font-size: 16px;
+  }
+  .ys-menu-groups { margin-top: 2rem; }
+  .ys-menu-groups section + section { margin-top: 1.5rem; }
+  .ys-menu-groups h3 { gap: .35em; }
+  .ys-menu-notes { grid-auto-flow: row; gap: 1rem; }
+  .ys-menu-notes span { font-size: 13px; }
+  .ys-dish { padding: 1.5rem 0; gap: .35rem .65rem; }
+  .ys-dish h4 { font-size: 18px; }
+  .ys-menu-price span { font-size: 16px; }
+  .ys-menu-price small { font-size: 12px; }
+  .ys-dish small { font-size: 13px; }
+  .ys-invite { gap: 6vw; }
+  .ys-invite .ys-title { font-size: 10.7vw; }
+  .ys-invite .ys-reserve { width: 180px; height: 44px; }
+  .ys-invite .ys-reserve span { font-size: 17px; }
+}
+
+/* Figma 10084:2454 */
+.ys-footer {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 36px 32px;
+  padding: 38px max(8.84vw, (100% - 1192px) / 2) calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #f4c256;
+}
+.ys-store, .ys-store-links, .ys-store-links a {
+  display: flex;
+  align-items: center;
+}
+.ys-store { gap: 32px; }
+.ys-store-stamp { flex: none; }
+.ys-store-info h2 {
+  margin-bottom: -4px;
+  font: 400 32px/normal 'Mantou Sans', sans-serif;
+}
+.ys-footer p, .ys-footer li {
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ys-footer .ys-credit {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(387px, 100%);
+  font-size: 12px;
+}
+.ys-credit a {
+  font: inherit;
+  white-space: nowrap;
+}
+.ys-store-info p span, .ys-store-hours a, .ys-store-hours strong {
+  font: inherit;
+  color: inherit;
+}
+.ys-store-links {
+  margin-top: 8px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ys-store-links a {
+  gap: 4px;
+  font: 400 12px/1.6 'Mantou Sans', sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
+.ys-store-hours { list-style: none; }
+.ys-store-hours li { white-space: nowrap; }
+.ys-store-hours a { text-decoration: none; }
+.ys-footer a:hover, .ys-footer a:focus-visible {
+  color: #191815;
+}
+.ys-store-hours strong { font-weight: 700; }
+@media (max-width: 930px) {
+  .ys-footer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding: 28px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+  }
+  .ys-store { flex-direction: column; gap: 14px; }
+  .ys-credit { text-wrap: balance; }
+  .ys-store-links { justify-content: center; margin-top: 14px; }
+  .ys-store-hours { text-align: left; }
+  .ys-store-info h2 { margin-bottom: 4px; }
+  .ys-store-info p { text-wrap: balance; }
+}
+@media (max-width: 375px) {
+  .ys-store-links { column-gap: 8px; }
+  .ys-store-links a { font-size: 11px; }
+}
+@media (max-width: 930px) and (max-height: 720px) {
+  .ys-footer { padding-top: 16px; gap: 12px; }
+  .ys-store { gap: 8px; }
+  .ys-store-stamp { width: 60px; }
+  .ys-store-links { margin-top: 6px; }
+  .ys-store-info h2 { font-size: 26px; }
+  .ys-store-info p, .ys-store-hours li { font-size: 14px; }
+}
+@media (orientation: landscape) and (max-width: 768px) and (max-height: 640px) {
+  .ys-nav { --u: min(1px, 100vw / 390); padding-block: 12px; }
+}
+@media (orientation: landscape) and (max-height: 520px),
+       (orientation: landscape) and (max-width: 930px) and (max-height: 640px) {
+  .ys-invite { gap: 4vh; }
+  .ys-invite .ys-title { font-size: min(9vw, 17vh); }
+  .ys-footer {
+    grid-template-columns: 1fr auto;
+    justify-items: start;
+    text-align: left;
+    padding: 12px 4vw calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+  .ys-store { flex-direction: row; gap: 12px; }
+  .ys-store-stamp { width: 7vw; }
+  .ys-store-info h2 { font-size: 22px; margin-bottom: 0; }
+  .ys-store-info p, .ys-store-hours li { font-size: 12px; }
+  .ys-store-links { justify-content: start; gap: 6px; margin-top: 4px; }
+  .ys-store-links a { font-size: 10px; }
+  .ys-footer .ys-credit { text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ys-stage .ys-usda:not(.is-stamped),
+  .ys-stage .ys-popular:not(.is-stamped) { opacity: 0; }
+  .ys-stage .is-stamped { animation: ys-stamp .6s backwards; }
+}

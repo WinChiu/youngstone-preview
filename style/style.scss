@@ -1634,17 +1634,59 @@ svg.active .svg-elem-28 {
 }
 
 /* feature bands */
+/* Each selection fills the viewport. The extra scroll distance advances the three dishes. */
 .ys-features {
   position: relative;
-  margin-top: calc(40 * var(--u));
+  margin-top: calc(36 * var(--u));
+}
+.ys-features.is-interactive {
+  z-index: 4;
+  height: 260vh;
+  height: 260svh;
+}
+/* Keep the brush pinned over the buffet at entry and the menu at exit. */
+.is-interactive .ys-stage-track {
+  position: absolute;
+  inset: -100vh 0 -160vh;
+  inset-block: -100lvh -160lvh;
+  pointer-events: none;
+}
+.is-interactive .ys-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  isolation: isolate;
+  overflow: hidden;
+  visibility: hidden;
+}
+.is-interactive .ys-stage.is-visible,
+.is-interactive .ys-feature.is-underpaint {
+  visibility: visible;
 }
 .ys-feature {
   position: relative;
-  height: calc(666 * var(--u));
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 6vw;
+  background: #171614;
   overflow: hidden;
 }
-.ys-feature-bg,
-.ys-feature-bg img {
+.is-interactive .ys-feature {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  visibility: hidden;
+}
+.is-interactive .ys-feature.is-current {
+  visibility: visible;
+  z-index: 1;
+}
+.ys-feature--set { justify-content: flex-start; }
+.ys-feature-bg, .ys-feature-bg img, .ys-feature::after {
   position: absolute;
   inset: 0;
   display: block;
@@ -1652,85 +1694,83 @@ svg.active .svg-elem-28 {
   height: 100%;
   object-fit: cover;
 }
-.ys-feature--set::before,
-.ys-feature--tongue::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #a3a3a3;
-  mix-blend-mode: color-dodge;
-  opacity: 0.15;
-  z-index: 1;
-  pointer-events: none;
+.ys-feature-bg img { object-position: 46% center; }
+.ys-feature--set img { object-position: 54% center; }
+.ys-feature::after {
+  content: "";
+  background: linear-gradient(90deg, transparent 35%, rgba(12,10,8,.78) 61%, rgba(12,10,8,.54)),
+              linear-gradient(transparent 72%, rgba(8,7,5,.88));
 }
+.ys-feature--set::after { transform: scaleX(-1); }
 .ys-feature .ys-text {
-  position: absolute;
-  z-index: 2;
-  width: calc(561 * var(--u));
-  gap: calc(16 * var(--u));
+  position: relative;
+  z-index: 1;
+  width: 40vw;
+  gap: min(1.4vw, 2.4vh);
 }
-.ys-feature--denver .ys-text {
-  left: calc(813 * var(--u));
-  top: calc(113 * var(--u));
+.ys-feature .ys-title {
+  font-size: min(5.3vw, 9.4vh);
+  gap: .08em;
+  white-space: nowrap;
 }
-.ys-feature--set .ys-text {
-  left: calc(73 * var(--u));
-  top: calc(333 * var(--u));
+.ys-feature p {
+  font-size: clamp(16px, min(1.58vw, 2.8vh), 32px);
+  text-wrap: pretty;
+  color: #eee;
 }
-.ys-feature--tongue .ys-text {
-  left: calc(841 * var(--u));
-  top: calc(367 * var(--u));
-}
-.ys-feature .ys-title .ys-line-1 {
-  display: block;
-}
-.ys .ys-price {
+.ys-feature .ys-price {
   display: flex;
-  gap: calc(24 * var(--u));
-  margin-top: calc(-8 * var(--u));
+  gap: 1em;
+  font-size: clamp(17px, min(1.9vw, 3.2vh), 38px);
   font-weight: 700;
-  line-height: normal;
-  color: #fff;
+  line-height: 1.15;
 }
-.ys .ys-price span {
-  color: #fff;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: inherit;
-}
+.ys-price span { font: inherit; }
+.ys-usda, .ys-popular { position: absolute; }
 .ys-usda {
-  position: absolute;
-  z-index: 2;
-  left: calc(1110 * var(--u));
-  top: calc(63 * var(--u));
-  width: calc(158 * var(--u));
-  transform: rotate(-9.2deg);
+  top: -1.6vw;
+  left: 58%;
+  width: min(10vw, 16vh);
+  transform: rotate(-9deg);
 }
 .ys-popular {
-  position: absolute;
-  z-index: 2;
-  left: calc(1249 * var(--u));
-  top: calc(328 * var(--u));
-  width: calc(80 * var(--u));
-  height: calc(107 * var(--u));
+  width: 1em;
+  font-size: min(6vw, 11vh);
+  left: 5.65em;
+  top: -.65em;
 }
-.ys-popular img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+.ys-popular img { display: block; width: 100%; }
 .ys-popular span {
   position: absolute;
-  left: calc(15.43 * var(--u));
-  top: calc(36.78 * var(--u));
+  left: 19%;
+  top: 34%;
   transform-origin: 0 0;
   transform: rotate(9.49deg);
-  font-family: 'Mantou Sans', sans-serif;
-  font-size: calc(26.07 * var(--u));
-  letter-spacing: 0.08em;
-  line-height: 1;
-  white-space: nowrap;
-  color: #fff;
+  font: .326em/1 'Mantou Sans', sans-serif;
+  letter-spacing: .08em;
+}
+@media (max-aspect-ratio: 1/1) {
+  .ys-feature {
+    align-items: flex-end;
+    padding: 0 6vw calc(100lvh - 100svh + max(7svh, 36px));
+  }
+  .ys-feature-bg img { object-position: center 32%; }
+  .ys-feature::after {
+    background: linear-gradient(transparent 26%, rgba(10,9,7,.6) 55%, #100f0df5 88%);
+  }
+  .ys-feature .ys-text { width: 100%; gap: 1.6svh; }
+  .ys-feature .ys-title { font-size: min(11.6vw, 6.8svh); }
+  .ys-feature p { font-size: clamp(15px, min(4.15vw, 2.2svh), 22px); line-height: 1.5; }
+  .ys-feature .ys-price { font-size: min(5vw, 3svh); }
+  .ys-usda { left: auto; right: 0; top: -3vh; width: min(22vw, 12vh); }
+  .ys-popular { left: auto; right: 0; top: -.9em; font-size: min(15vw, 9vh); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .ys-feature { padding: 3vh 5vw 0; }
+  .ys-feature .ys-text { width: 45vw; gap: 1.6vh; }
+  .ys-feature .ys-title { font-size: min(5.4vw, 8vh); }
+  .ys-feature p, .ys-feature .ys-price { font-size: clamp(12px, 3.4vh, 16px); line-height: 1.35; }
+  .ys-popular { font-size: 9vh; }
 }
 
 /* menu */
@@ -2089,45 +2129,6 @@ svg.active .svg-elem-28 {
     align-items: flex-start;
     width: auto;
   }
-  .ys-feature {
-    height: calc(585 * var(--u));
-  }
-  .ys-feature .ys-text {
-    width: calc(342 * var(--u));
-    gap: calc(8 * var(--u));
-  }
-  .ys-feature--denver .ys-text {
-    left: calc(24 * var(--u));
-    top: calc(298 * var(--u));
-  }
-  .ys-feature--set .ys-text {
-    left: calc(24 * var(--u));
-    top: calc(372 * var(--u));
-  }
-  .ys-feature--tongue .ys-text {
-    left: calc(24 * var(--u));
-    top: calc(398 * var(--u));
-  }
-  .ys .ys-price {
-    gap: calc(16 * var(--u));
-    margin-top: 0;
-  }
-  .ys-usda {
-    left: calc(271 * var(--u));
-    top: calc(236 * var(--u));
-    width: calc(95 * var(--u));
-  }
-  .ys-popular {
-    left: calc(301 * var(--u));
-    top: calc(315 * var(--u));
-    width: calc(65 * var(--u));
-    height: calc(87 * var(--u));
-  }
-  .ys-popular span {
-    left: calc(16.93 * var(--u));
-    top: calc(33 * var(--u));
-    font-size: calc(18 * var(--u));
-  }
   .ys-menu {
     padding: calc(80 * var(--u)) calc(24 * var(--u)) calc(80 * var(--u));
   }
@@ -2290,9 +2291,6 @@ svg.active .svg-elem-28 {
   padding: 0;
   height: calc(566 * var(--u));
 }
-.ys-features {
-  margin-top: calc(36 * var(--u));
-}
 .ys-menu {
   padding: calc(198 * var(--u)) 0 calc(304 * var(--u));
 }
@@ -2372,10 +2370,6 @@ svg.active .svg-elem-28 {
   }
   .dish-row-item--sm {
     width: calc(80 * var(--u));
-  }
-  .ys-features {
-    margin-top: calc(19.7 * var(--u));
-    margin-bottom: calc(-4.5 * var(--u));
   }
   .ys-title--center {
     line-height: 1;
@@ -2823,9 +2817,6 @@ html:not(.ys-popup) #billboard {
   font-variation-settings: 'IDSP' 10;
 }
 
-.ys-feature-bg.ys-roll:not(.is-in) {
-  opacity: 0;
-}
 
 @media (max-width: 768px) {
   /* any running/held animation promotes the polaroid to its own layer sized to the unrotated box, which

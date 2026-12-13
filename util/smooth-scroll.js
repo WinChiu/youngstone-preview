@@ -2,6 +2,7 @@
 // Window scroll position stays real, so parallax / entrance checks keep working.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(pointer: fine)').matches;
+export let stopSmoothScroll = () => {};
 
 if (!reduce && fine) {
   const root = document.documentElement;
@@ -9,6 +10,11 @@ if (!reduce && fine) {
   let target = window.scrollY;
   let current = window.scrollY;
   let raf = 0;
+  stopSmoothScroll = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    target = current = window.scrollY;
+  };
 
   const tick = () => {
     current += (target - current) * 0.11;

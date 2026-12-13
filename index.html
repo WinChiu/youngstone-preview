@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex, nofollow" />
@@ -30,7 +30,8 @@
     <link rel="preload" href="asset/fonts/MantouSans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="asset/fonts/ZevHeiTC.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="asset/fonts/Tiza.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style/style.css?v=49" />
+    <link rel="stylesheet" href="style/style.css?v=55" />
+    <link rel="stylesheet" href="style/menu-footer.css?v=18" />
   </head>
   <body>
     <div id="page-loader" role="status" aria-label="載入中">
@@ -79,6 +80,7 @@
         <img src="asset/ys-footer-logo.svg" alt="洋石岩燒牛排 Young Stone Steak House" />
       </a>
       <div class="ys-nav-links">
+        <a href="#ys-menu" class="ys-nav-link">菜單</a>
         <a
           href="https://drive.google.com/file/d/1SyjhhhpON_kQHXi7jtS29AT7hMykz7yE/view?usp=drive_link"
           target="_blank"
@@ -184,149 +186,154 @@
 
       <div class="dish-row" aria-hidden="true" data-parallax-host>
         <div class="dish-row-track" data-parallax-x="0.6">
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-21.webp" alt="" class="dish-row-item" data-parallax-y="0.08" />
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-81.webp" alt="" class="dish-row-item dish-row-item--lg" data-parallax-y="-0.1" />
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-111.webp" alt="" class="dish-row-item" data-parallax-y="0.12" />
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-11.webp" alt="" class="dish-row-item dish-row-item--lg" data-parallax-y="-0.08" />
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-51.webp" alt="" class="dish-row-item dish-row-item--xl" data-parallax-y="0.1" />
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-101.webp" alt="" class="dish-row-item dish-row-item--sm" data-parallax-y="-0.14" />
-          <img loading="lazy" decoding="async" src="asset/dishes/dish-91.webp" alt="" class="dish-row-item dish-row-item--sm" data-parallax-y="0.14" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-21.webp" alt="" class="dish-row-item" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-81.webp" alt="" class="dish-row-item dish-row-item--lg" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-111.webp" alt="" class="dish-row-item" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-11.webp" alt="" class="dish-row-item dish-row-item--lg" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-51.webp" alt="" class="dish-row-item dish-row-item--xl" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-101.webp" alt="" class="dish-row-item dish-row-item--sm" />
+          <img loading="lazy" decoding="async" src="asset/dishes/dish-91.webp" alt="" class="dish-row-item dish-row-item--sm" />
         </div>
       </div>
 
       <section id="ys-feature" class="ys-features">
-        <div class="ys-divider ys-brush" aria-hidden="true"><i class="rough" data-rough="1440x0x8x0.51x0.06" data-rough-m="390x0x3.2x0.51x0.06"></i></div>
-        <article class="ys-feature ys-feature--denver">
-          <picture class="ys-feature-bg">
-            <source media="(max-width: 768px)" srcset="asset/ys/feat-steak-m.webp" />
-            <img loading="lazy" decoding="async" src="asset/ys/feat-steak-d.webp" alt="" />
-          </picture>
-          <div class="ys-text ys-rise">
-            <h2 class="ys-title ys-title--md">
-              <span class="ys-line-1">美國 PR</span>
-              <span class="ys-line-1"><b class="y">頂級丹佛</b>牛排</span>
-            </h2>
-            <p class="ys-price">
-              <span><b class="y">$628</b> / 180g</span>
-              <span><b class="y">$788</b> / 250g</span>
-            </p>
-            <p>
-              僅佔美國牛肉 2-3% 的 USDA Prime
-              丹佛牛排來自牛的肩胛部位，擁有豐富的大理石油花與細緻肉質，亦兼具嫩度與適中嚼感，每一口都帶來滿足而純粹的極致享受！
-            </p>
+        <div class="ys-stage-track">
+          <div class="ys-stage">
+            <article class="ys-feature ys-feature--denver">
+              <picture class="ys-feature-bg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="asset/ys/feat-steak-m.webp" />
+                <img loading="lazy" decoding="async" src="asset/ys/feat-steak-d.webp" alt="" />
+              </picture>
+              <div class="ys-text">
+                <h2 class="ys-title ys-title--md">
+                  <span class="ys-line-1">美國 PR</span>
+                  <span class="ys-line-1"><b class="y">頂級丹佛</b>牛排</span>
+                </h2>
+                <p class="ys-price">
+                  <span><b class="y">$599</b> / 6oz</span>
+                  <span><b class="y">$729</b> / 8oz</span>
+                </p>
+                <p>
+                  僅佔美國牛肉 2-3% 的 USDA Prime
+                  丹佛牛排來自牛的肩胛部位，擁有豐富的大理石油花與細緻肉質，亦兼具嫩度與適中嚼感，每一口都帶來滿足而純粹的極致享受！
+                </p>
+                <img loading="lazy" decoding="async" src="asset/ys/usda-badge.webp" alt="USDA Prime" class="ys-usda" />
+              </div>
+            </article>
+            <article class="ys-feature ys-feature--set">
+              <picture class="ys-feature-bg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="asset/ys/feat-seafood-m.webp" />
+                <img loading="lazy" decoding="async" src="asset/ys/feat-seafood-d.webp" alt="" />
+              </picture>
+              <div class="ys-text">
+                <h2 class="ys-title ys-title--md">
+                  <span class="ys-line-1"><b class="y">大滿足</b>海陸組合</span>
+                </h2>
+                <p class="ys-price"><span><b class="y">$1488</b></span></p>
+                <p>
+                  美國嫩肩牛排、紐西蘭超厚菲力、西班牙松阪豬、義式香料雞腿排，肉品共 14oz（不含海鮮）。另附日本生食級干貝 × 2、野生海大蝦 × 2。
+                </p>
+              </div>
+            </article>
+            <article class="ys-feature ys-feature--tongue">
+              <picture class="ys-feature-bg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="asset/ys/feat-tongue-m.webp" />
+                <img loading="lazy" decoding="async" src="asset/ys/feat-tongue-d.webp" alt="" />
+              </picture>
+              <div class="ys-text">
+                <h2 class="ys-title ys-title--md">
+                  <span class="ys-line-1">職人<b class="y">厚切</b>牛舌</span>
+                </h2>
+                <p class="ys-price"><span><b class="y">$199</b> / 份</span></p>
+                <p>石板的高溫讓外層呈現梅納反應的酥脆焦香、內部鮮嫩爆汁。每一口都是 Q 彈厚實的極致享受！</p>
+                <div class="ys-popular">
+                  <img loading="lazy" decoding="async" src="asset/ys/popular-badge.svg" alt="" />
+                  <span>人氣<br />單點</span>
+                </div>
+              </div>
+            </article>
           </div>
-          <img loading="lazy" decoding="async" src="asset/ys/usda-badge.webp" alt="USDA Prime" class="ys-usda ys-stamp" data-after=".ys-text" style="--i:5" />
-        </article>
-        <div class="ys-divider ys-brush" aria-hidden="true"><i class="rough" data-rough="1440x0x8x0.51x0.06" data-rough-m="390x0x3.2x0.51x0.06"></i></div>
-        <article class="ys-feature ys-feature--set">
-          <picture class="ys-feature-bg">
-            <source media="(max-width: 768px)" srcset="asset/ys/feat-seafood-m.webp" />
-            <img loading="lazy" decoding="async" src="asset/ys/feat-seafood-d.webp" alt="" />
-          </picture>
-          <div class="ys-text ys-rise">
-            <h2 class="ys-title ys-title--md">
-              <span class="ys-line-1"><b class="y">大滿足</b>海陸組合</span>
-            </h2>
-            <p class="ys-price"><span><b class="y">$1488</b></span></p>
-            <p>
-              紐西蘭超厚菲力 / 100g、美國嫩肩牛排 / 100g、義式香料雞腿排 / 100g、西班牙松板豬 / 100g、日本生食級干貝 / 2p、野生海大蝦 / 2p
-            </p>
-          </div>
-        </article>
-        <div class="ys-divider ys-brush" aria-hidden="true"><i class="rough" data-rough="1440x0x8x0.51x0.06" data-rough-m="390x0x3.2x0.51x0.06"></i></div>
-        <article class="ys-feature ys-feature--tongue">
-          <picture class="ys-feature-bg">
-            <source media="(max-width: 768px)" srcset="asset/ys/feat-tongue-m.webp" />
-            <img loading="lazy" decoding="async" src="asset/ys/feat-tongue-d.webp" alt="" />
-          </picture>
-          <div class="ys-text ys-rise">
-            <h2 class="ys-title ys-title--md">
-              <span class="ys-line-1">職人<b class="y">厚切</b>牛舌</span>
-            </h2>
-            <p class="ys-price"><span><b class="y">$199</b> / 2 片</span></p>
-            <p>石板的高溫讓外層呈現梅納反應的酥脆焦香、內部鮮嫩爆汁。每一口都是 Q 彈厚實的極致享受！</p>
-          </div>
-          <div class="ys-popular ys-stamp" data-after=".ys-text" style="--i:5">
-            <img loading="lazy" decoding="async" src="asset/ys/popular-badge.svg" alt="" />
-            <span>人氣<br />單點</span>
-          </div>
-        </article>
-        <div class="ys-divider ys-divider--tail ys-brush" aria-hidden="true"><i class="rough" data-rough="1440x0x8x0.51x0.06" data-rough-m="390x0x3.2x0.51x0.06"></i></div>
+        </div>
       </section>
 
       <section id="ys-menu" class="ys-menu">
-        <h2 class="ys-title ys-title--center ys-rise">
+        <h2 class="ys-title ys-title--center">
           <span>洋石<b class="y">菜單</b></span>
         </h2>
-        <div class="ys-menu-grid">
-          <div class="ys-menu-frame ys-menu-frame--page ys-slam">
-            <a href="asset/ys/menu-a.webp" target="_blank"><img loading="lazy" decoding="async" src="asset/ys/menu-a.webp" alt="洋石菜單" /></a>
-            <i class="rough" data-rough="595x422x8x0.51x0.06" data-rough-m="342x243x3.2x0.51x0.06"></i>
-          </div>
-          <div class="ys-menu-frame ys-menu-frame--page ys-slam" style="--i:1">
-            <a href="asset/ys/menu-b.webp" target="_blank"><img loading="lazy" decoding="async" src="asset/ys/menu-b.webp" alt="洋石菜單" /></a>
-            <i class="rough" data-rough="595x422x8x0.51x0.06" data-rough-m="342x243x3.2x0.51x0.06"></i>
-          </div>
+        <div class="ys-dining">
+          <p>點選岩燒主餐享無限吃到飽自助吧。每人低消一客主餐，用餐時間 90 分鐘，酌收 10% 服務費。</p>
+          <details class="ys-original">
+            <summary>查看紙本菜單</summary>
+            <div class="ys-menu-grid">
+              <div class="ys-menu-frame ys-menu-frame--page ys-slam">
+                <a href="asset/ys/menu-a.webp" target="_blank"><img loading="lazy" decoding="async" src="asset/ys/menu-a.webp" alt="岩燒主餐與用餐須知，另開原圖" /></a>
+                <i class="rough" data-rough="595x422x8x0.51x0.06" data-rough-m="342x243x3.2x0.51x0.06"></i>
+              </div>
+              <div class="ys-menu-frame ys-menu-frame--page ys-slam" style="--i:1">
+                <a href="asset/ys/menu-b.webp" target="_blank"><img loading="lazy" decoding="async" src="asset/ys/menu-b.webp" alt="雙人套餐、非牛岩燒與加點，另開原圖" /></a>
+                <i class="rough" data-rough="595x422x8x0.51x0.06" data-rough-m="342x243x3.2x0.51x0.06"></i>
+              </div>
+            </div>
+          </details>
+          <div class="ys-menu-groups"></div>
         </div>
       </section>
 
-      <section id="ys-contact" class="ys-contact">
-        <div class="ys-divider ys-brush" aria-hidden="true"><i class="rough" data-rough="1440x0x8x0.51x0.06" data-rough-m="390x0x3.2x0.51x0.06"></i></div>
-        <h2 class="ys-title ys-title--center ys-rise">
-          <span>來店<b class="y">資訊</b></span>
-        </h2>
-        <div class="ys-contact-grid ys-rise">
-          <div class="ys-map" role="img" aria-label="台北忠孝店地圖">
-            <picture class="ys-map-art">
-              <source media="(min-width: 769px)" srcset="asset/ys/map-d.svg" />
-              <img loading="lazy" decoding="async" src="asset/ys/map-m.webp" alt="" />
-            </picture>
-            <img loading="lazy" decoding="async" src="asset/ys/map-pin.svg" alt="" class="ys-map-pin" />
-            <span class="ys-map-label" style="--x: 0; --y: 188">忠孝東路四段</span>
-            <span class="ys-map-label" style="--x: 239; --y: 245">忠孝東路四段</span>
-            <span class="ys-map-label" style="--x: 217; --y: 39">223 巷 10 弄</span>
-            <span class="ys-map-label ys-map-label--v" style="--x: 446; --y: 130">延吉街</span>
-            <span class="ys-map-label ys-map-label--v" style="--x: 149; --y: 188">223 巷</span>
-            <span class="ys-map-label ys-map-label--v" style="--x: 149; --y: 396">216 巷</span>
-          </div>
-          <div class="ys-contact-info">
-            <div class="ys-contact-head">
-              <h3>台北忠孝店</h3>
-              <span class="ys-social">
-                <a href="https://www.instagram.com/youn_gstone2022/" target="_blank" rel="noopener" aria-label="Instagram"><img loading="lazy" decoding="async" src="asset/ys/icon-ig.svg" alt="" /></a>
-                <a href="https://www.facebook.com/youngstonesteakhouse" target="_blank" rel="noopener" aria-label="Facebook"><img loading="lazy" decoding="async" src="asset/ys/icon-fb.svg" alt="" /></a>
-              </span>
+    </main>
+    <div class="ys-ending">
+      <section class="ys ys-meet" aria-labelledby="ys-meet-title">
+        <div class="ys-invite">
+          <h2 class="ys-title ys-title--center" id="ys-meet-title">
+            <span>那今天，</span><span class="y">幾點見？</span>
+          </h2>
+          <a
+            href="https://inline.app/booking/-N0UB5tCXRktKT2a6YM5:inline-live-2/-N0UB68mZaploXJBXVlE?language=zh-tw"
+            target="_blank"
+            rel="noopener"
+            class="ys-reserve"
+          >
+            <span>立即訂位</span>
+            <i class="rough rough--orange" data-rough="282x60x6" data-rough-m="180x44x5"></i>
+          </a>
+        </div>
+      </section>
+      <footer id="ys-contact" class="ys ys-footer">
+        <div class="ys-store">
+          <img class="ys-store-stamp" src="asset/ys/footer-stamp.svg" alt="洋石岩燒牛排" />
+          <div class="ys-store-info">
+            <h2>台北忠孝店</h2>
+            <p>台北市大安區忠孝東路四段 <span>223</span> 巷 10 弄 4 號 1 樓</p>
+            <div class="ys-store-links">
+              <a href="https://www.instagram.com/youn_gstone2022/" target="_blank" rel="noopener">
+                <img src="asset/ys/footer-instagram.svg?v=2" alt="" />Instagram
+              </a>
+              <a href="https://www.facebook.com/youngstonesteakhouse" target="_blank" rel="noopener">
+                <img src="asset/ys/footer-facebook.svg" alt="" />Facebook
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=洋石岩燒牛排台北忠孝店" target="_blank" rel="noopener">
+                <img src="asset/ys/footer-pin.svg?v=2" alt="" />Google Map
+              </a>
             </div>
-            <p>台北市大安區忠孝東路四段 223 巷 10 弄 4 號 1 樓</p>
-            <ul>
-              <li>電話：(02) 2341-1399</li>
-              <li>平日：11:30 - 15:30　17:00 - 22:00</li>
-              <li>假日：11:30 - 22:00</li>
-            </ul>
-            <a
-              href="https://inline.app/booking/-N0UB5tCXRktKT2a6YM5:inline-live-2/-N0UB68mZaploXJBXVlE?language=zh-tw"
-              target="_blank"
-              rel="noopener"
-              class="ys-reserve"
-            >
-              <img loading="lazy" decoding="async" src="asset/ys/icon-calendar.svg" alt="" />
-              <span>立即訂位</span>
-              <i class="rough rough--orange" data-rough="469x44x6" data-rough-m="342x30x6"></i>
-            </a>
           </div>
         </div>
-        <p class="ys-copy">
+        <ul class="ys-store-hours">
+          <li><strong>電話</strong>：<a href="tel:+886223411399">(02) 2341-1399</a></li>
+          <li><strong>平日</strong>：11:30 - 15:30　17:00 - 22:00</li>
+          <li><strong>假日</strong>：11:30 - 22:00</li>
+        </ul>
+        <p class="ys-credit">
           © 2022 洋石岩燒牛排. All rights Reserved. Site by
           <a href="https://www.winchiuwc.com/" target="_blank" rel="noopener">邱威辰 Wei-Chen Chiu</a>
         </p>
-      </section>
-    </main>
+      </footer>
+    </div>
+    <script type="module" src="util/features.js?v=10"></script>
+    <script type="module" src="util/menu.js?v=9"></script>
     <script src="util/layout-scale.js"></script>
     <script type="module" src="util/loader.js?v=38"></script>
     <script type="module" src="util/billboard.js?v=5" defer></script>
-    <script type="module" src="util/animation.js?v=24" defer></script>
+    <script type="module" src="util/animation.js?v=25" defer></script>
     <script type="module" src="util/rough-border.js?v=5"></script>
-    <script type="module" src="util/parallax.js?v=4" defer></script>
-    <script type="module" src="util/smooth-scroll.js?v=2"></script>
+    <script type="module" src="util/parallax.js?v=6" defer></script>
   </body>
 </html>
