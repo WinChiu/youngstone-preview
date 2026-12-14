@@ -5,27 +5,18 @@ import { stampPuffs } from './puffs.js';
 const section = document.querySelector('.ys-features');
 const stage = section.querySelector('.ys-stage');
 const dishes = [...stage.querySelectorAll('.ys-feature')];
+const menu = document.getElementById('ys-menu');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const touch = matchMedia('(any-pointer: coarse)');
 const lengthInScreens = 2.6;
 const entry = 0.8;
 const reverseGap = 0.06;
-const touchBrushes = [
-  { start: -entry, end: -0.2, top: dishes[0], target: stage },
-  ...dishes.slice(1).map((dish, index) => ({
-    start: index + 0.22,
-    end: index + 0.78,
-    top: dish,
-    underneath: dishes[index],
-    target: dish,
-  })),
-  { start: 2.08, end: lengthInScreens, top: dishes.at(-1), target: stage, erase: true },
-];
 let current = -1;
 let transition;
 let impact;
-let activeBrush;
-let touchDish;
+let touchLocked = false;
+let swipe;
+let lastTouchWheel = -Infinity;
 
 function stamp(dish) {
   const badge = dish?.querySelector('.ys-usda, .ys-popular');
@@ -48,31 +39,37 @@ function show(top, underneath) {
   });
 }
 
-// The scroll position determines both layers and the brush position on every frame.
+function lockTouchPage(locked) {
+  touchLocked = locked;
+  document.documentElement.classList.toggle('ys-pager-open', locked);
+  if (!locked) swipe = undefined;
+}
+
+function touchEntryDistance(bounds) {
+  return bounds.height * 0.45;
+}
+
+// Native scrolling only enters the pager. Once open, its own inputs turn the pages.
 function syncTouchDishes() {
+  if (touchLocked) return;
   const bounds = section.getBoundingClientRect();
-  const position = -bounds.top / (bounds.height / lengthInScreens);
-  const index = bounds.bottom <= 1 ? -1 : touchBrushes.findIndex(brush => position < brush.end);
-  const upcoming = touchBrushes[index];
-  const progress = upcoming ? (position - upcoming.start) / (upcoming.end - upcoming.start) : 1;
-  const brush = progress > 0 && !reduced.matches ? upcoming : undefined;
-  const settledIndex = index + (progress < 0.5 ? -1 : 0);
-  const top = brush?.top ?? dishes[settledIndex];
-
-  if (brush !== activeBrush || top !== touchDish) {
-    activeBrush?.animation.cancel();
-    activeBrush = brush;
-    touchDish = top;
-    show(top, brush?.underneath);
-    if (brush) {
-      brush.animation ??= rollReveal(brush.target, brush.erase, brush.erase, 90);
-      brush.animation.pause();
-    }
+  if (bounds.top > touchEntryDistance(bounds)) {
+    current = -1;
+    return;
   }
-
-  if (brush) {
-    brush.animation.currentTime = progress * brush.animation.effect.getTiming().duration;
+  if (menu.getBoundingClientRect().top <= 1) {
+    current = dishes.length;
+    return;
   }
+  lockTouchPage(true);
+  reveal(current === dishes.length ? dishes.length - 1 : 0);
+}
+
+function finishReveal(next) {
+  show(next);
+  if (touchLocked && !next) lockTouchPage(false);
+  stamp(next);
+  sync();
 }
 
 // Down paints the next dish over the previous one. Up removes that same layer.
@@ -86,7 +83,9 @@ function reveal(index) {
   const previous = dishes[from];
   const next = dishes[index];
   if (reduced.matches || (!previous && !next)) {
-    show(next);
+    // The desktop scroll handler already owns the immediate update.
+    if (touch.matches) finishReveal(next);
+    else show(next);
     return;
   }
 
@@ -96,14 +95,12 @@ function reveal(index) {
   const underneath = between ? (back ? next : previous) : null;
   show(top, underneath);
   const atMenu = index === dishes.length || from === dishes.length;
-  const roll = rollReveal(between ? top : stage, atMenu, between ? back : !next);
+  const roll = rollReveal(between ? top : stage, atMenu, between ? back : !next, touch.matches ? 90 : 180);
   transition = roll;
   roll.onfinish = () => {
-    show(next);
     roll.cancel();
     transition = null;
-    stamp(next);
-    syncDishes();
+    finishReveal(next);
   };
 }
 
@@ -132,6 +129,17 @@ function advance(direction) {
   if (transition || !dishes[current]) return;
   const index = current + direction;
   const bounds = section.getBoundingClientRect();
+  if (touch.matches) {
+    // Only the two exits move the document, while the fixed stage still covers it.
+    if (!dishes[index]) {
+      const top = index < 0 ? bounds.top - touchEntryDistance(bounds) - 24
+        : menu.getBoundingClientRect().top;
+      window.scrollBy({ top, behavior: 'instant' });
+    }
+    reveal(index);
+    return;
+  }
+
   const step = bounds.height / lengthInScreens;
   const offset = index < 0 ? -(entry + 2 * reverseGap) * step
     : index === dishes.length ? bounds.height
@@ -141,13 +149,22 @@ function advance(direction) {
 }
 
 function handles(event) {
-  return !touch.matches && !event.defaultPrevented && event.cancelable &&
-    (transition || dishes[current]);
+  return !event.defaultPrevented && event.cancelable &&
+    (touch.matches ? touchLocked : transition || dishes[current]);
 }
 
 window.addEventListener('wheel', event => {
-  if (!handles(event) || event.ctrlKey || !event.deltaY ||
+  if (event.defaultPrevented || !event.cancelable || event.ctrlKey || !event.deltaY ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  if (touch.matches) {
+    const sameGesture = event.timeStamp - lastTouchWheel < 180;
+    if (!touchLocked && !sameGesture) return;
+    lastTouchWheel = event.timeStamp;
+    event.preventDefault();
+    if (!sameGesture) advance(Math.sign(event.deltaY));
+    return;
+  }
+  if (!handles(event)) return;
   event.preventDefault();
   advance(Math.sign(event.deltaY));
 }, { capture: true, passive: false });
@@ -161,23 +178,65 @@ window.addEventListener('keydown', event => {
   if (!event.repeat) advance(directions[event.key]);
 });
 
+stage.addEventListener('touchstart', event => {
+  const finger = event.touches[0];
+  swipe = touchLocked && !transition && event.touches.length === 1
+    ? { id: finger.identifier, x: finger.clientX, y: finger.clientY }
+    : undefined;
+}, { passive: true });
+
+stage.addEventListener('touchmove', event => {
+  if (!swipe || event.touches.length !== 1 || !event.cancelable) return;
+  const finger = event.touches[0];
+  if (Math.abs(swipe.y - finger.clientY) > Math.abs(swipe.x - finger.clientX)) {
+    event.preventDefault();
+  }
+}, { passive: false });
+
+stage.addEventListener('touchcancel', () => { swipe = undefined; }, { passive: true });
+
+stage.addEventListener('touchend', event => {
+  const start = swipe;
+  swipe = undefined;
+  if (!start || event.touches.length) return;
+  const finger = [...event.changedTouches].find(point => point.identifier === start.id);
+  if (!finger) return;
+  const distance = start.y - finger.clientY;
+  if (Math.abs(distance) >= 28 && Math.abs(distance) > Math.abs(start.x - finger.clientX)) {
+    advance(Math.sign(distance));
+  }
+}, { passive: true });
+
 function sync() {
   if (touch.matches) syncTouchDishes();
   else syncDishes();
 }
 
-function updateInputMode() {
+function resetPager() {
   transition?.cancel();
-  activeBrush?.animation.cancel();
   clearTimeout(impact);
   transition = null;
-  activeBrush = undefined;
-  touchDish = undefined;
   current = -1;
-  section.classList.toggle('is-scroll-linked', touch.matches);
+  lastTouchWheel = -Infinity;
+  lockTouchPage(false);
   show();
+}
+
+function updateInputMode() {
+  resetPager();
+  section.classList.toggle('is-touch-pager', touch.matches);
   sync();
 }
+
+// A page anchor can leave the pager even when its destination is already the current hash.
+document.addEventListener('click', event => {
+  if (touchLocked && !event.defaultPrevented && !event.ctrlKey && !event.metaKey &&
+      !event.shiftKey && !event.altKey && event.target.closest('a[href^="#"]')) resetPager();
+});
+window.addEventListener('hashchange', () => {
+  if (touchLocked) resetPager();
+  sync();
+});
 
 section.classList.add('is-interactive');
 updateInputMode();

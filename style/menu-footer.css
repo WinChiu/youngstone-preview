@@ -288,7 +288,7 @@ main.ys { padding-bottom: 0; }
   .ys-footer .ys-credit { text-align: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-interactive:not(.is-scroll-linked) .ys-stage .ys-usda:not(.is-stamped),
-  .is-interactive:not(.is-scroll-linked) .ys-stage .ys-popular:not(.is-stamped) { opacity: 0; }
+  .is-interactive .ys-stage .ys-usda:not(.is-stamped),
+  .is-interactive .ys-stage .ys-popular:not(.is-stamped) { opacity: 0; }
   .is-interactive .ys-stage .is-stamped { animation: ys-stamp .6s backwards; }
 }

@@ -570,10 +570,6 @@ nav {
   inset-block: -100lvh -160lvh;
   pointer-events: none;
 }
-.is-scroll-linked .ys-stage-track {
-  bottom: -100vh;
-  inset-block-end: -100lvh;
-}
 .is-interactive .ys-stage {
   position: sticky;
   top: 0;
@@ -582,6 +578,22 @@ nav {
   isolation: isolate;
   overflow: hidden;
   visibility: hidden;
+}
+html.ys-pager-open {
+  overflow: hidden;
+  overscroll-behavior-y: none;
+}
+.ys-features.is-touch-pager {
+  height: 100vh;
+  height: 100svh;
+}
+.is-touch-pager .ys-stage {
+  position: fixed;
+  inset: 0 0 auto;
+  touch-action: pan-x pinch-zoom;
+}
+.ys-pager-open .is-touch-pager .ys-stage.is-visible {
+  pointer-events: auto;
 }
 .is-interactive .ys-stage.is-visible,
 .is-interactive .ys-feature.is-underpaint {
