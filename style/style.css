@@ -62,6 +62,16 @@ body::after {
   pointer-events: none;
   z-index: -1;
 }
+@media (hover: none) and (pointer: coarse) {
+  body {
+    /* Paint the tint with the texture so it follows the full mobile page. */
+    background-color: #121212;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../asset/bg-image.webp");
+  }
+  body::after {
+    content: none;
+  }
+}
 @media screen and (max-width: 768px) {
   body {
     min-width: none;
