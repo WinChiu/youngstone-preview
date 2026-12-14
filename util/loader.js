@@ -7,7 +7,6 @@ const loader = document.getElementById('page-loader');
 if (loader) {
   const NS = 'http://www.w3.org/2000/svg';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MIN_SHOW = reduce ? 600 : 2600; // let the stamp slam play out
   const start = performance.now();
 
   // ---- no scrolling while loading (scrollbar stays, so the layout width never jumps) ----
@@ -77,38 +76,105 @@ if (loader) {
   buildBar();
   window.addEventListener('resize', buildBar);
 
-  // ---- progress: eases toward 90%, jumps to 100% once the page is loaded ----
-  const pctEl = document.getElementById('ys-loader-pct');
-  let loaded = document.readyState === 'complete';
-  let shown = 0;
-  let finishing = false;
-  window.addEventListener('load', () => (loaded = true));
+  // Preheat to 100°C, then fire up the stone once the page is ready.
+  const tempEl = document.getElementById('ys-loader-temp');
+  const preheatMs = reduce ? 600 : 2000;
+  const slowdownMs = 1200;
+  const holdMs = 600;
+  const chargedScale = 1.5;
+  let boostStart;
+  let slowdownStart;
+
+  // Scatter the original brush marks without overwriting their SVG transforms.
+  function burst() {
+    loader.classList.add('is-burst');
+    // Give the shake room without scaling the temperature along with it.
+    dark.style.inset = '-10px';
+    dark.animate([
+      'none', 'translate(-9px, 7px)', 'translate(8px, -6px)',
+      'translate(-6px, -3px)', 'translate(5px, 4px)',
+      'translate(-3px, 2px)', 'translate(2px, -1px)', 'none',
+    ].map(transform => ({ transform })), { duration: 310 });
+
+    const marks = Array.from(fill.children);
+    const reach = Math.min(window.innerWidth * 0.65, 380);
+    marks.forEach((mark, i) => {
+      const piece = document.createElementNS(NS, 'g');
+      piece.append(mark);
+      fill.append(piece);
+      piece.style.transformBox = 'fill-box';
+      piece.style.transformOrigin = 'center';
+      const angle = Math.random() * Math.PI * 2;
+      const distance = reach * (0.32 + Math.random() * 0.82);
+      const dx = Math.cos(angle) * distance + (i / marks.length - 0.5) * 150;
+      const dy = Math.sin(angle) * distance;
+      const size = 0.18 + Math.random() * 0.34;
+      const spin = Math.random() * 360 - 180;
+      piece.animate([
+        { transform: `scale(${size})`, opacity: 1 },
+        { transform: `translate(${dx * 0.72}px,${dy * 0.72}px) rotate(${spin / 2}deg) scale(${size})`, opacity: 1, offset: 0.36 },
+        { transform: `translate(${dx}px,${dy + 42}px) rotate(${spin}deg) scale(0.08)`, opacity: 0 },
+      ], { duration: 480 + Math.random() * 340, easing: 'ease-out', fill: 'forwards' });
+    });
+    tempEl.parentElement.animate([
+      { scale: String(chargedScale), rotate: '0deg' },
+      { scale: '2', rotate: '-6deg' },
+    ], { duration: 160, easing: 'ease-out', fill: 'forwards' });
+  }
+
+  // Keep the same growth curve across the 400°C hold.
+  function swell(now) {
+    const p = Math.min(1, (now - slowdownStart) / (slowdownMs + holdMs));
+    tempEl.parentElement.style.scale = String(1 + (chargedScale - 1) * p * p);
+  }
 
   function frame(now) {
-    const t = now - start;
-    const target = loaded && t >= MIN_SHOW ? 100 : Math.min(90, 100 * (1 - Math.exp(-t / 1100)));
-    shown += (target - shown) * (target === 100 ? 0.25 : 0.12);
-    if (target === 100 && shown > 99.4) shown = 100;
-    bar.style.setProperty('--p', shown.toFixed(1) + '%');
-    pctEl.textContent = Math.round(shown);
-    if (shown >= 100 && !finishing) {
-      finishing = true;
-      setTimeout(() => {
-        try {
-          wipe();
-        } catch (err) {
-          // never leave the visitor stuck behind the loader
-          console.error(err);
-          loader.remove();
-          document.documentElement.classList.add('ys-ready');
-          window.dispatchEvent(new Event('ys-ready'));
-        }
-      }, reduce ? 0 : 350);
-      return;
+    const elapsed = Math.max(0, now - start);
+    let temp = reduce ? 100 : Math.min(100, Math.floor(elapsed / preheatMs * 100));
+    if (elapsed >= preheatMs && document.readyState === 'complete') {
+      boostStart ??= now + 160;
+      const heatMs = Math.max(0, now - boostStart);
+      if (reduce || heatMs > 0) loader.classList.add('is-hot');
+      if (reduce) {
+        temp = 400;
+      } else if (heatMs < 1050) {
+        temp = 100 + Math.floor(250 * (heatMs / 1050) ** 2);
+      } else {
+        // Ease through the final 50°C while the readout swells into the burst.
+        slowdownStart ??= now;
+        const p = Math.min(1, (now - slowdownStart) / slowdownMs);
+        temp = Math.floor(400 - 50 * (1 - p) ** 2);
+        swell(now);
+      }
     }
-    requestAnimationFrame(frame);
+    bar.style.setProperty('--p', Math.min(temp, 100) + '%');
+    tempEl.textContent = temp;
+    if (temp < 400) return requestAnimationFrame(frame);
+    if (reduce) return exitLoader();
+    function hold(at) {
+      swell(at);
+      if (at - now < holdMs) return requestAnimationFrame(hold);
+      exitLoader();
+    }
+    requestAnimationFrame(hold);
   }
   requestAnimationFrame(frame);
+
+  function exitLoader() {
+    window.removeEventListener('resize', buildBar);
+    setTimeout(() => {
+      try {
+        wipe();
+      } catch (err) {
+        // never leave the visitor stuck behind the loader
+        console.error(err);
+        loader.remove();
+        document.documentElement.classList.add('ys-ready');
+        window.dispatchEvent(new Event('ys-ready'));
+      }
+    }, reduce ? 0 : 740);
+    if (!reduce) burst();
+  }
 
   // ---- exit: chalkboard-eraser wipe ----
   const dark = loader.querySelector('.ys-loader-dark');

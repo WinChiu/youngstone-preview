@@ -2524,13 +2524,48 @@ html.ys-pager-open {
   fill: #ea5505;
   clip-path: inset(-6px calc(100% - var(--p)) -6px 0);
 }
-.ys-loader-pct {
+.ys-loader-temp {
   margin-top: -4px;
   font-family: "tiza";
-  font-size: clamp(22px, 4vmin, 34px);
-  color: #f4c256;
+  font-size: clamp(28px, 5vmin, 44px);
+  color: #fff;
   opacity: 0;
   animation: ys-loader-rise 0.4s 1s ease-out forwards;
+}
+.ys-loader-temp span {
+  font-family: inherit;
+  color: inherit;
+}
+.ys-loader-unit {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-size: 0.68em;
+  vertical-align: top;
+}
+.is-hot .ys-loader-temp {
+  color: #ff3025;
+}
+.is-hot .ys-loader-fill {
+  fill: #ff3025;
+}
+.is-burst .ys-loader-track {
+  opacity: 0;
+}
+.is-burst .ys-loader-fill {
+  clip-path: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-hot .ys-loader-temp span {
+    animation: ys-heat-color 1.15s linear both;
+  }
+  .ys-loader-fill {
+    transition: fill 1.15s linear;
+  }
+}
+@keyframes ys-heat-color {
+  0% { color: #fff; }
+  55% { color: #ff9945; }
+  100% { color: #ff3025; }
 }
 .ys-loader-smoke {
   position: absolute;
@@ -2671,7 +2706,7 @@ html.ys-pager-open {
   .ys-loader-stamp,
   .ys-loader-label,
   .ys-loader-bar,
-  .ys-loader-pct {
+  .ys-loader-temp {
     animation-duration: 0.01s;
     animation-delay: 0s;
   }
