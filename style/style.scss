@@ -1651,6 +1651,10 @@ svg.active .svg-elem-28 {
   inset-block: -100lvh -160lvh;
   pointer-events: none;
 }
+.is-scroll-linked .ys-stage-track {
+  bottom: -100vh;
+  inset-block-end: -100lvh;
+}
 .is-interactive .ys-stage {
   position: sticky;
   top: 0;
