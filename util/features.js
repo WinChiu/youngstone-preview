@@ -102,39 +102,26 @@ function handles(event) {
   return !event.defaultPrevented && event.cancelable && (transition || dishes[current]);
 }
 
-window.addEventListener('wheel', event => {
-  if (!handles(event) || event.ctrlKey || !event.deltaY ||
-      Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-  event.preventDefault();
-  advance(Math.sign(event.deltaY));
-}, { capture: true, passive: false });
+// Touch devices stack the dishes with CSS sticky positioning and native scrolling.
+if (!matchMedia('(any-pointer: coarse)').matches) {
+  window.addEventListener('wheel', event => {
+    if (!handles(event) || event.ctrlKey || !event.deltaY ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    advance(Math.sign(event.deltaY));
+  }, { capture: true, passive: false });
 
-let startY;
-let swiped;
-window.addEventListener('touchstart', event => {
-  startY = event.touches[0].clientY;
-  swiped = !!transition;
-}, { passive: true });
+  window.addEventListener('keydown', event => {
+    if (!handles(event) || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.closest('input, textarea, select, button, [contenteditable]')) return;
+    const directions = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 };
+    if (!Object.hasOwn(directions, event.key)) return;
+    event.preventDefault();
+    if (!event.repeat) advance(directions[event.key]);
+  });
 
-window.addEventListener('touchmove', event => {
-  if (event.touches.length !== 1 || !handles(event)) return;
-  event.preventDefault();
-  const delta = startY - event.touches[0].clientY;
-  if (swiped || Math.abs(delta) < 6) return;
-  swiped = true;
-  advance(Math.sign(delta));
-}, { passive: false });
-
-window.addEventListener('keydown', event => {
-  if (!handles(event) || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (event.target.closest('input, textarea, select, button, [contenteditable]')) return;
-  const directions = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 };
-  if (!Object.hasOwn(directions, event.key)) return;
-  event.preventDefault();
-  if (!event.repeat) advance(directions[event.key]);
-});
-
-section.classList.add('is-interactive');
-syncDishes();
-window.addEventListener('scroll', syncDishes, { passive: true });
-new ResizeObserver(syncDishes).observe(section);
+  section.classList.add('is-interactive');
+  syncDishes();
+  window.addEventListener('scroll', syncDishes, { passive: true });
+  new ResizeObserver(syncDishes).observe(section);
+}
