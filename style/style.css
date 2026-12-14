@@ -585,16 +585,8 @@ nav {
   overflow: hidden;
 }
 @media (any-pointer: coarse) {
-  /* Clip horizontal overflow without creating a scroll container for the sticky cards. */
+  /* Clip horizontal overflow without creating a scroll container for the sticky stage. */
   body { overflow-x: clip; }
-
-  .ys-features:not(.is-interactive) .ys-feature {
-    position: sticky;
-    top: 0;
-    height: auto;
-    min-height: 100vh;
-    min-height: 100lvh;
-  }
 }
 .is-interactive .ys-feature {
   position: absolute;

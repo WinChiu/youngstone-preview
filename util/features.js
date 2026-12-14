@@ -1,11 +1,12 @@
 import { stopSmoothScroll } from './smooth-scroll.js?v=3';
-import { rollReveal } from './roller.js?v=9';
+import { rollReveal } from './roller.js?v=10';
 import { stampPuffs } from './puffs.js';
 
 const section = document.querySelector('.ys-features');
 const stage = section.querySelector('.ys-stage');
 const dishes = [...stage.querySelectorAll('.ys-feature')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(any-pointer: coarse)');
 const entry = 0.8;
 const reverseGap = 0.06;
 let current = -1;
@@ -54,7 +55,7 @@ function reveal(index) {
   const underneath = between ? (back ? next : previous) : null;
   show(top, underneath);
   const atMenu = index === dishes.length || from === dishes.length;
-  const roll = rollReveal(between ? top : stage, atMenu, between ? back : !next);
+  const roll = rollReveal(between ? top : stage, atMenu, between ? back : !next, touch.matches ? 90 : 180);
   transition = roll;
   roll.onfinish = () => {
     show(next);
@@ -99,29 +100,28 @@ function advance(direction) {
 }
 
 function handles(event) {
-  return !event.defaultPrevented && event.cancelable && (transition || dishes[current]);
+  return !touch.matches && !event.defaultPrevented && event.cancelable &&
+    (transition || dishes[current]);
 }
 
-// Touch devices stack the dishes with CSS sticky positioning and native scrolling.
-if (!matchMedia('(any-pointer: coarse)').matches) {
-  window.addEventListener('wheel', event => {
-    if (!handles(event) || event.ctrlKey || !event.deltaY ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    event.preventDefault();
-    advance(Math.sign(event.deltaY));
-  }, { capture: true, passive: false });
+window.addEventListener('wheel', event => {
+  if (!handles(event) || event.ctrlKey || !event.deltaY ||
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  advance(Math.sign(event.deltaY));
+}, { capture: true, passive: false });
 
-  window.addEventListener('keydown', event => {
-    if (!handles(event) || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.target.closest('input, textarea, select, button, [contenteditable]')) return;
-    const directions = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 };
-    if (!Object.hasOwn(directions, event.key)) return;
-    event.preventDefault();
-    if (!event.repeat) advance(directions[event.key]);
-  });
+window.addEventListener('keydown', event => {
+  if (!handles(event) || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.closest('input, textarea, select, button, [contenteditable]')) return;
+  const directions = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 };
+  if (!Object.hasOwn(directions, event.key)) return;
+  event.preventDefault();
+  if (!event.repeat) advance(directions[event.key]);
+});
 
-  section.classList.add('is-interactive');
-  syncDishes();
-  window.addEventListener('scroll', syncDishes, { passive: true });
-  new ResizeObserver(syncDishes).observe(section);
-}
+// Touch swipes stay native. The sticky stage paints at the same scroll stops.
+section.classList.add('is-interactive');
+syncDishes();
+window.addEventListener('scroll', syncDishes, { passive: true });
+new ResizeObserver(syncDishes).observe(section);

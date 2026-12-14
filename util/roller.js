@@ -1,7 +1,6 @@
 // A hard-edged roller. Each bristle exposes either the old or the new image,
 // with no translucent strips. Both keyframes use the same irregular edge.
-export function rollReveal(el, reverse = false, erase = false) {
-  const rows = 180;
+export function rollReveal(el, reverse = false, erase = false, rows = 180) {
   const edge = [];
   let drift = 0;
   for (let i = 0; i <= rows; i++) {
