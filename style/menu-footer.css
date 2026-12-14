@@ -287,6 +287,10 @@ main.ys { padding-bottom: 0; }
   .ys-store-links a { font-size: 10px; }
   .ys-footer .ys-credit { text-align: center; }
 }
+@media (max-width: 930px) {
+  .ys-footer { padding-block-end: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .ys-footer .ys-credit { margin-block-start: 16px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .is-interactive .ys-stage .ys-usda:not(.is-stamped),
   .is-interactive .ys-stage .ys-popular:not(.is-stamped) { opacity: 0; }
